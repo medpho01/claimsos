@@ -50,6 +50,7 @@ import aiDraftsRouter from "./Routes/aiDrafts.routes.js"
 import stageRequirementsRouter from "./Routes/stageRequirements.routes.js"
 import adjudicationRouter from "./Routes/adjudication.routes.js"
 import claimStagesRouter from "./Routes/claimStages.routes.js"
+import claimRegisterRouter from "./Routes/claimRegister.routes.js"
 import documentStageAffinityRouter from "./Routes/documentStageAffinity.routes.js"
 import ruleSetAuthoringRouter from "./Routes/ruleSetAuthoring.routes.js"
 import adjudicationConfigRouter from "./Routes/adjudicationConfig.routes.js"
@@ -391,6 +392,7 @@ connectDB()
     // Claim stages — the configurable lifecycle taxonomy (superadmin writes,
     // open reads for the upload dropdown)
     app.use("/api/v1", claimStagesRouter);
+    app.use("/api/v1", claimRegisterRouter);
     // Document -> stage mapping: evergreen flags and stage floors
     app.use("/api/v1", documentStageAffinityRouter);
     // Rule set authoring + shadow runs (superadmin)

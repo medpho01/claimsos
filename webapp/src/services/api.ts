@@ -436,6 +436,23 @@ class ApiService {
     // ========== V2 S3 Upload Endpoints ==========
 
     // Upload photos to S3 (V2)
+    /**
+     * Claim register rows for the Excel export. Filtered by DATE OF ADMISSION
+     * — a hospital thinks in terms of when the patient came in, not when we
+     * created the row.
+     */
+    getClaimRegister(
+        hospitalId: string,
+        opts: { from?: string | null; to?: string | null; panelId?: string | null } = {}
+    ) {
+        const qs = new URLSearchParams();
+        if (opts.from) qs.set('from', opts.from);
+        if (opts.to) qs.set('to', opts.to);
+        if (opts.panelId) qs.set('panel_id', opts.panelId);
+        const suffix = qs.toString() ? `?${qs.toString()}` : '';
+        return this.api.get(`/hospitals/${hospitalId}/claim-register${suffix}`);
+    }
+
     uploadPhotosV2(patientId: string, files: File[], category?: string, declaredStage?: string) {
         const formData = new FormData();
         formData.append("patientId", patientId);

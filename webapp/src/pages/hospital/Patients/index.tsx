@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useHospitalPatients } from '@/hooks/useHospitalPatients';
 import { useNavigate, useParams } from 'react-router-dom';
+import ExportRegisterButton from './ExportRegisterButton';
 import { motion } from 'framer-motion';
 import { Activity, Settings as SettingsIcon, Home, Search, ArrowUpDown, ArrowUp, ArrowDown, RefreshCw, Loader2 } from 'lucide-react';
 import { useQueryClient } from '@tanstack/react-query';
@@ -394,9 +395,7 @@ const HospitalPatientsPage: React.FC = () => {
             {refreshing ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <RefreshCw className="h-3.5 w-3.5" />}
             Refresh
           </button>
-          <button className="h-9 px-3 border border-slate-200 dark:border-slate-700 rounded-md text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
-            Export
-          </button>
+          <ExportRegisterButton hospitalId={hospitalId} hospitalName={hospital?.name} />
           <button
             className="h-9 px-3 bg-brand-600 text-white rounded-md text-sm font-medium hover:bg-brand-700"
             onClick={() => {
