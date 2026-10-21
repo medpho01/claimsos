@@ -18,8 +18,18 @@
  */
 'use strict';
 
-require('dotenv').config({ path: require('path').resolve(__dirname, '../../.env') });
 const { Client } = require('pg');
+
+// Compose the connection the SAME way every other schema tool does, rather
+// than hand-building a Client. db-url.cjs owns the RDS SSL handling: Aurora
+// refuses an unencrypted connection, and a hand-rolled
+// `new Client({host, user, password})` has no ssl option at all — which is
+// how the first production run of this script died with
+//     no pg_hba.conf entry for host "...", user "postgres", no encryption
+// This is the same class of bug as backup.cjs handing pg_dump a raw URL.
+// Anything that talks to the database goes through db-url.cjs.
+const { loadDotenv, clientConfig } = require('../schema/db-url.cjs');
+loadDotenv();
 
 const LOCAL = ['localhost', '127.0.0.1', 'host.docker.internal'];
 
@@ -65,13 +75,7 @@ async function main() {
   }
   console.log(`[smoke:stage] host=${HOST}  mode=${READ_ONLY ? 'read-only' : 'full (writes fixtures)'}`);
 
-  const db = new Client({
-    host: HOST,
-    port: process.env.POSTGRES_PORT || 5432,
-    user: process.env.POSTGRES_USER,
-    password: process.env.POSTGRES_PASSWORD,
-    database: process.env.POSTGRES_DB,
-  });
+  const db = new Client(clientConfig({ label: '[smoke:stage]' }));
   await db.connect();
 
   let ipdId = null;
